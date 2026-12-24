@@ -51,3 +51,14 @@ NICHT gemacht: VM erstellen/klonen/loeschen, SSH, Velocity-/Netzwerkverwaltung, 
 - Grenze: Mit dem Netzwerk verbundene Server zaehlen NICHT zur 1-Server-Grenze, maximal 4 Server pro Netzwerk. Trennen geht nur, wenn dadurch nicht 2 eigenstaendige Server entstehen.
 Getestet: echter Velocity-4.4.1-Download + Paper-26.3-Backend als eigene Prozesse (Ports 25590/25591): Proxy "Done", Backend nur auf 127.0.0.1, offline, paper-global.yml velocity enabled nach Paper-Start erhalten, velocity.toml mit lobby/try.
 UNGETESTET: Login ueber den Proxy und /server-Wechsel (kein Client-Test), Forge-Installation, FabricProxy-Lite-Download, alle GUI-Klicks im Client.
+
+## Version 1.2.1
+- Netzwerk-Seite: zwei Adressen mit "Kopieren"-Button (Zwischenablage, Button zeigt kurz "Kopiert!"):
+  - LAN (selbes WLAN/Netzwerk): echte lokale IPv4 des PCs aus den Netzwerkadaptern (aktive, nicht-Loopback; 192.168.x vor 10.x vor 172.16-31.x; Docker/VPN/VirtualBox/VMware/TAP/WireGuard/Tailscale/ZeroTier/Hamachi-Adapter nur als letzte Wahl) + Port.
+  - Oeffentlich (Internet): asynchron ueber api.ipify.org, Fallback checkip.amazonaws.com (je 5 s, nur GET ohne Nutzerdaten, Antwort als IPv4/IPv6 geprueft) + Port. Hinweis: Port muss im Router weitergeleitet sein.
+- Streamer-Schutz: Adressen standardmaessig maskiert (z.B. 192.168.•••.•••:25565), "Anzeigen"/"Verbergen" umschaltbar, Kopieren kopiert immer die volle Adresse.
+- "Freigeben (UPnP)": SSDP-Suche nach InternetGatewayDevice:1, Geraetebeschreibung, WANIPConnection/WANPPPConnection, SOAP AddPortMapping (TCP, Server-Port auf die LAN-IP). Ergebnis ehrlich: "Freigegeben" bzw. "Router unterstuetzt kein UPnP – bitte manuell weiterleiten" (mit Router-Fehlercode). "Freigabe entfernen" und automatisches DeletePortMapping beim Server-Stopp und beim Beenden von Minecraft.
+- CGNAT/DS-Lite-Hinweis, wenn die per UPnP (GetExternalIPAddress) gemeldete Router-IP privat/100.64.0.0/10 ist oder von der oeffentlichen IP abweicht.
+- Velocity-Netzwerk: ist der Server mit dem Proxy verbunden, werden die Proxy-Adressen/-Port geteilt und freigegeben (Backends bleiben 127.0.0.1). Eigenstaendige Server lauschen wie bisher auf allen Adressen (server-ip leer).
+Getestet: tools/test.sh – Mock-Tests (Attrappen auf 127.0.0.1, KEIN echter Router, KEIN echter IP-Dienst): IP-Auswahl, Virtuell-Erkennung, IPv4/IPv6-Validierung, CGNAT-Bereiche, Maskierung, SSDP M-SEARCH/LOCATION, Beschreibungs-Parsing (WANIP/WANPPP/URLBase), SOAP Add/Delete/GetExternalIPAddress, Router-Fehler 718, Fallback der IP-Abfrage. Build 26.x und 1.21.11 erfolgreich.
+UNGETESTET: echter UPnP-Router (hier keiner vorhanden), echte ipify/amazonaws-Abfrage aus dem Mod, die neue Netzwerk-Seite im laufenden Client (kein Xvfb-Test).
