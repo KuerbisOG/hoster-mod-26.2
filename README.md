@@ -7,8 +7,8 @@ Fabric-Client-Mod: Paper-, Purpur- und Fabric-Server direkt aus Minecraft erstel
 ## Downloads
 | Datei | Minecraft | Java |
 |---|---|---|
-| `social-mod-hoster-1.0.2-26.x.jar` | 26.1 – 26.4 (getestet: 26.3) | 25 |
-| `social-mod-hoster-1.0.2-1.21.11.jar` | 1.21.11 | 21 |
+| `social-mod-hoster-1.0.3-26.x.jar` | 26.1 – 26.4 (getestet: 26.3) | 25 |
+| `social-mod-hoster-1.0.3-1.21.11.jar` | 1.21.11 | 21 |
 
 Voraussetzungen: Fabric Loader und Fabric API. Datei in `.minecraft/mods` legen.
 
