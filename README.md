@@ -71,3 +71,10 @@ UNGETESTET: echter UPnP-Router (hier keiner vorhanden), echte ipify/amazonaws-Ab
 - Achtung: Versionen bis 1.2.1 kennen die Auto-Installation noch nicht – dort gibt es nur den Browser-Link; 1.3.0 muss einmal von Hand installiert werden.
 Getestet: tools/test.sh UpdateSelfTest mit Mock-HTTP-Server auf 127.0.0.1 (Variantenwahl, falsche SHA, falscher Host/fremdes Repo/http/.., Weiterleitung aus dem Repo heraus, zu gross mit und ohne Content-Length, 404, falsche Mod-ID, Fortschritt, Austausch im Temp-Ordner: genau ein Jar uebrig, verschobener Austausch). Xvfb-Client 26.3 gegen Mock-latest.json (-Dhoster.updateUrl, -Dhoster.updateAllowLocal=true): Karte erscheint, "Installieren" hat das laufende Jar durch das geladene ersetzt (SHA identisch).
 UNGETESTET: Windows-Hilfsprozess (kein Windows hier), macOS, echter GitHub-Download, 1.21.11-Client, volle Karte bei grossem Fenster (Test lief im kleinen Fenster -> Leisten-Variante; volle Karte nur im ersten Lauf gesehen).
+
+## Version 1.3.1
+- Streamer-Schutz verschaerft: Alle Adressen (LAN, oeffentlich, Proxy-Adresse, Karte "Adresse (LAN)" in der Konsole) werden immer komplett als "**************" angezeigt (feste Laenge, auch der Port ist verborgen). Der Umschalter "Anzeigen/Verbergen" ist entfernt.
+- Die Sterne selbst sind der Knopf (Hover-Rahmen/-Farbe, Tooltip "Klicken zum Kopieren"): Klick kopiert die volle echte Adresse, danach steht dort ca. 3 s gruen "✔ Kopiert!". Die separaten "Kopieren"-Knoepfe der Adressen sind entfallen.
+- Status- und Fehlertexte (UPnP, oeffentliche IP, Proxy-Netzwerk) werden vor der Anzeige durchsucht; enthaltene IPv4/IPv6-Adressen werden ebenfalls durch Sterne ersetzt.
+Getestet: tools/test.sh (Maskierung komplett, Adressen in Texten maskiert, Uhrzeiten/Versionsnummern bleiben), Build 26.x und 1.21.11 erfolgreich.
+UNGETESTET: Netzwerk-Seite und Konsolen-Karte im laufenden Client (kein Xvfb-Test, Zeitlimit).
