@@ -1,23 +1,45 @@
-# Hoster Mod – Custom by KuerbisOG (Minecraft 26.x + 1.21.11)
+# Hoster (Pterodactyl-Design) - von KuerbisOG
 
-Fabric-Client-Mod: Paper-, Purpur- und Fabric-Server direkt aus Minecraft erstellen, einstellen, starten und verwalten. Neues Design im Stil des Pterodactyl-Panels (Seitenleiste, Statuskopf, CPU/RAM/Spieler/Disk-Karten, Terminal-Konsole).
+Custom by KuerbisOG. Mod-ID socialmod, Name Hoster, Lizenzdatei LICENSE_social-mod im Jar. Kein Quelltext vom Original vorhanden, daher per Vineflower dekompiliert und die Oberflaeche neu geschrieben. Funktionen blieben, nur Design und Layout wurden geaendert. Keine echte Pterodactyl-Verbindung, keine Zugangsdaten.
 
-**Custom by KuerbisOG.**
+## Jars (zwei, ein Jar reicht nicht)
+- social-mod-hoster-1.0.2-26.x.jar: Minecraft 26.1 bis 26.4 (Java 25, Fabric Loader >= 0.16, Fabric API)
+- social-mod-hoster-1.0.2-1.21.11.jar: Minecraft 1.21.11 (Java 21)
+Grund: 1.21.11 hat im Fabric zur Laufzeit andere Klassennamen (intermediary) als die 26er (unobfuscated). Das 1.21.11-Jar wurde dafuer neu kompiliert und mit tiny-remapper umgesetzt. Ein Kombi-Jar (Jar-in-Jar) wurde NICHT ausprobiert.
 
-## Downloads
-| Datei | Minecraft | Java |
-|---|---|---|
-| `social-mod-hoster-1.0.3-26.x.jar` | 26.1 – 26.4 (getestet: 26.3) | 25 |
-| `social-mod-hoster-1.0.3-1.21.11.jar` | 1.21.11 | 21 |
-
-Voraussetzungen: Fabric Loader und Fabric API. Datei in `.minecraft/mods` legen.
-
-## Funktionen
-- Server-Typen: Paper, Purpur, Fabric; RAM frei per Regler einstellbar (die Grenze setzt dein PC)
-- Plugins und Mods aus Modrinth und CurseForge, Server-Log, Einstellungen, Absturz-Analyse, Ressourcenpaket
+## Design
+Dunkelblaugrau, linke Seitenleiste (Konsole, Dateien, Einstellungen, Mods und Plugins, Ressourcen, dazu Spieler, Backups, Netzwerk, Zeitplan, Start und Absturz), Kopf mit Servername, Statusbadge und Start/Neustart/Stopp, Karten fuer CPU/RAM/Spieler/Festplatte, Konsole im Terminal-Stil mit Farben fuer INFO/WARN/ERROR.
 
 ## Teststatus
-Im echten Client gestartet: 26.3 und 1.21.11 (mit Test-Server-Attrappe). 26.1, 26.2 und 26.4 sind nur kompiliert, nicht gestartet. Server-Erstellung mit echtem Paper-Download wurde nicht getestet.
+Getestet mit echten Clients unter Xvfb und einem Attrappen-Server (kein echter Paper):
+- 26.3 + 26.x-Jar: laedt, Host-Button, Konsole, Start, Befehl per Enter, Absturz-Anzeige, Mods-und-Plugins-Seite. Fruehere Staende: alle Seiten.
+- 1.21.11 + 1.21.11-Jar: laedt, Start, Befehl, Neustart, Stopp, Konsole, Einstellungen, Alle-Server-Einstellungen, Ressourcenpaket, Mods-Seite, Modrinth-Suche, Installierte Plugins.
+- Kompiliert gegen 26.1, 26.2, 26.3, 26.4 und 1.21.11. Laufzeit nur auf 26.3 und 1.21.11.
 
-## Lizenz
-Basiert auf „social-mod" (CC0, siehe `LICENSE_social-mod` im Jar). Custom-Anpassungen: KuerbisOG.
+NICHT getestet: Laufzeit auf 26.1/26.2/26.4; Modrinth/Installierte-Mods-Bildschirm unter 26.3; CrashAnalysis-, Quit-Warn- und Online-Mode-Warnbildschirm optisch; Server-Erstellung mit echtem Paper-Download; Backups, Zeitplan, Spielerbefehle mit echtem Server; GUI-Skala 3. Die letzte Aenderung (Text "[Host]" ohne eckige Klammern in HostServer) wurde nur gebaut, nicht erneut im Client gestartet.
+
+## Fixes
+- Das Original-Jar lief auf 26.3 nicht (Fabric lehnt minecraft ~26.2 ab, ausserdem fehlt InputConstants.Type.KEYSYM).
+- Im Original standen Platzhalter '- statt Umlauten (Zur'-ck); jetzt echte Umlaute.
+- Enter in der Konsole wird mit isConfirmation() erkannt (unter 26.3 sonst kaputt).
+
+Screenshots: screenshots/
+
+## Version 1.0.2: Layout wie das echte Pterodactyl-Panel
+Schiefer-Blaugrau (Seite 3C4A5A, Karten 4A5868, Konsole 1F2B36), abgerundete Karten, Konsole links mit Eingabezeile, rechts Karten (Adresse, Laufzeit, CPU-Last, Arbeitsspeicher, Festplatte, Spieler, Netzwerk), unten drei Verlaufsgrafiken (CPU, RAM, Spieler, letzte ca. 60 Messwerte). Farben zentral in Theme.java, alle Bildschirme nutzen sie. Netzwerk ein/aus gibt es nicht (der ResourceMonitor misst es nicht), die Karte zeigt ehrlich "nicht verfügbar". Adresse zeigt "IP verborgen". Laufzeit zaehlt ab dem Moment, in dem das Fenster den Lauf bemerkt. Getestet: 26.3 und 1.21.11 (Konsole), 26.3 zusaetzlich Dateien und Einstellungen.
+
+## Version 1.0.3: Dateimanager und Update-Hinweis
+Dateien-Seite: Liste mit Größe und Datum, Ordner betreten/zurück, Auswahl per Klick (zweiter Klick öffnet), Buttons Bearbeiten, Neue Datei, Neuer Ordner, Umbenennen, Löschen (mit Bestätigung). Eigener Texteditor (mehrzeilig, Zeilennummern, Cursor, Auswahl per Shift/Maus, Strg+A/C/X/V, Strg+S und Button, Ungespeichert-Anzeige, Abbrechen mit Rückfrage), nur Textdateien bis 2 MB (UTF-8, ohne Nullbytes). Jar usw. nur umbenennen/löschen. Schreibende Aktionen bei laufendem Server nur nach Bestätigung. Pfade: Namen ohne / \ : .. ; Ziel kanonisch unter dem Serverordner; Symlinks werden nicht verfolgt, geöffnet oder gelöscht.
+Update-Hinweis: Beim Start ein GET auf latest.json (Raw-GitHub, 5 s Timeout, Fehler still). Neuere Version: Banner mit Button "Auf GitHub öffnen", Badge "Update" neben dem Logo, einmal pro Start eine Chatnachricht mit Link. Testschalter: -Dhoster.updateUrl=<url> und -Dhoster.currentVersion=<v>. latest.json in diesem Ordner ist der Stand für das Repo.
+Getestet (echte Clients, Attrappen-Server): 26.3: Datei öffnen, ändern, speichern, Inhalt auf Platte geprüft; Neue Datei; "../evil.txt" wird abgelehnt und nichts außerhalb angelegt; Warnung bei laufendem Server (Datei erst nach Bestätigung); Symlink wird als Verknüpfung angezeigt; Update-Banner bei 1.0.9 sichtbar. 1.21.11: Editor öffnen, ändern, Strg+S, Platte geprüft; kein Banner bei gleicher Version.
+NICHT getestet: Umbenennen und Löschen im Client, Ordner anlegen, Strg+C/X/V, Chatnachricht (nur kompiliert), Link-Öffnen per Button, 26.1/26.2/26.4 zur Laufzeit, Netzabruf von echtem GitHub (nur file://-Test). Hinweis: Ab 26.3 muss die Texteingabe per textInputManager aktiviert werden (per Reflection gelöst).
+
+## Version 1.1.0
+- Pro Spieler maximal 1 Server: "+" und "Server erstellen" zeigen die Meldung "Limit erreicht", Erstellen ist zusaetzlich im Code gesperrt (bestehende Server bleiben unveraendert).
+- Standard max. Spieler 30 (neue Server, server.properties). Bestehende Server behalten ihren Wert.
+- Plugin-Suche als Kartenraster: Icon, Name, Autor, Downloads, MC-Version, Kategorie, Installieren/Installiert, Kategorie-Filter (Modrinth, oeffentliche API), Seiten.
+- Auto-Neustart bei Absturz mit Limit (5 in 10 min) und Backoff (10 s, 20 s, 40 s ...).
+- Hosts / KVM (Proxmox-API mit Token, verschluesselt gespeichert, Audit-Log): siehe docs/proxmox.md.
+Getestet: Build gegen 26.1-26.4 und 1.21.11; Mock-Tests (tools/test.sh, 42 Pruefungen, Attrappen-Server, KEIN echter Host); echter 26.3-Client: Plugin-Raster mit echten Modrinth-Daten, Limit-Meldung, Hosts-Formular + Verbindung zu einem TLS-Mock (Erfindene Testdaten).
+UNGETESTET: gegen echten Proxmox/KVM; Start/Stopp/Snapshot-Klicks im GUI (nur Mock-API-Tests); 1.21.11 zur Laufzeit; Installiert-Anzeige nach echter Installation; Kartenlayout nach der letzten Zeilenhoehen-Aenderung nicht erneut angesehen.
+NICHT gemacht: VM erstellen/klonen/loeschen, SSH, Velocity-/Netzwerkverwaltung, Templates, Migration, Monitoring-Seite, Automationen ausser Restart-Limit.

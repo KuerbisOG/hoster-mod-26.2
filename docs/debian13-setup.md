@@ -1,0 +1,2 @@
+# Debian 13: Proxmox-Host fuer Hoster 1.1.0
+Hoster spricht nur die Proxmox-VE-REST-API (Port 8006) an, auf dem Host ist nichts zu installieren. Debian 13 dient entweder als Proxmox-VE-Host (siehe offizielle Proxmox-Anleitung "Install Proxmox VE on Debian 13") oder als Gast-VM fuer Minecraft-Server (Java 25, `apt install` nach Bedarf). Dann Token anlegen wie in proxmox.md. Firewall: Port 8006 vom Spielerrechner erlauben.
