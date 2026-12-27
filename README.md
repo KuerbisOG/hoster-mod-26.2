@@ -85,3 +85,9 @@ UNGETESTET: Netzwerk-Seite und Konsolen-Karte im laufenden Client (kein Xvfb-Tes
 - Lehnt der Router eine dauerhafte Freigabe ab (Fehler 725/402/501), wird sie mit 24 Stunden Laufzeit erneut versucht.
 Getestet: tools/test.sh (Mock-Router), Build 26.x und 1.21.11 erfolgreich.
 UNGETESTET: gegen einen echten Router. Hat der Anschluss keine eigene oeffentliche IPv4 (CGNAT), hilft UPnP weiterhin nicht.
+
+## Version 1.3.3
+- Bedrock: Neue Paper- und Purpur-Server bekommen automatisch Geyser und Floodgate (offizielle GeyserMC-Downloads) zusaetzlich zu den Standard-Plugins. Bedrock-Spieler joinen mit Adresse und Port 19132 (UDP).
+- Im Netzwerk-Tab gibt es eine kopierbare Bedrock-Adresse (Adresse:19132).
+- Die UPnP-Freigabe oeffnet zusaetzlich UDP 19132 fuer Bedrock (best effort) und entfernt es beim Stoppen wieder.
+Getestet: tools/test.sh, Build 26.x und 1.21.11. UNGETESTET: Download von Geyser/Floodgate und Bedrock-Verbindung im echten Client.
