@@ -78,3 +78,10 @@ UNGETESTET: Windows-Hilfsprozess (kein Windows hier), macOS, echter GitHub-Downl
 - Status- und Fehlertexte (UPnP, oeffentliche IP, Proxy-Netzwerk) werden vor der Anzeige durchsucht; enthaltene IPv4/IPv6-Adressen werden ebenfalls durch Sterne ersetzt.
 Getestet: tools/test.sh (Maskierung komplett, Adressen in Texten maskiert, Uhrzeiten/Versionsnummern bleiben), Build 26.x und 1.21.11 erfolgreich.
 UNGETESTET: Netzwerk-Seite und Konsolen-Karte im laufenden Client (kein Xvfb-Test, Zeitlimit).
+
+## Version 1.3.2
+- UPnP-Portfreigabe repariert: Die Anfragen an den Router laufen jetzt ueber HTTP/1.1 (Java schickte sonst einen HTTP/2-Upgrade-Header, den viele Router ablehnen).
+- Router-Suche gruendlicher: mehrere Suchanfragen (IGD 1/2, rootdevice, all), laengere Wartezeit, zusaetzlicher Versuch auf allen Netzwerkkarten, Antwort nur aus dem Heimnetz zugelassen.
+- Lehnt der Router eine dauerhafte Freigabe ab (Fehler 725/402/501), wird sie mit 24 Stunden Laufzeit erneut versucht.
+Getestet: tools/test.sh (Mock-Router), Build 26.x und 1.21.11 erfolgreich.
+UNGETESTET: gegen einen echten Router. Hat der Anschluss keine eigene oeffentliche IPv4 (CGNAT), hilft UPnP weiterhin nicht.
